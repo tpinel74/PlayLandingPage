@@ -1,0 +1,972 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Play Memberships - Columbia Association</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --navy: #1C3A6E;
+      --navy-deep: #142d56;
+      --navy-light: #2a4f8f;
+      --green: #3A7D3A;
+      --green-light: #4a9a4a;
+      --gold: #E8A020;
+      --gold-light: #f0b840;
+      --gray-bg: #F4F6F8;
+      --gray-border: #dde2ea;
+      --text-primary: #1a2a4a;
+      --text-secondary: #4a5568;
+      --text-muted: #7a8599;
+      --white: #ffffff;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      color: var(--text-primary);
+      background: var(--white);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ── ANNOUNCEMENT BANNER ── */
+    .banner {
+      background: var(--gold);
+      text-align: center;
+      padding: 10px 24px;
+      font-size: 13px;
+      font-weight: 500;
+      color: white;
+      letter-spacing: 0.2px;
+    }
+    .banner strong { font-weight: 500; }
+
+    /* ── NAV ── */
+    nav {
+      background: var(--navy);
+      padding: 0 40px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 64px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 2px 16px rgba(0,0,0,0.18);
+    }
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+    }
+    .nav-logo-mark {
+      width: 34px;
+      height: 34px;
+      background: var(--gold);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+      font-weight: 500;
+      color: white;
+      font-family: 'Playfair Display', serif;
+      flex-shrink: 0;
+    }
+    .nav-logo-text {
+      color: white;
+      font-size: 15px;
+      font-weight: 400;
+      letter-spacing: 0.3px;
+      line-height: 1.2;
+    }
+    .nav-logo-text span {
+      display: block;
+      font-size: 11px;
+      color: rgba(255,255,255,0.55);
+      font-weight: 300;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+    }
+    .nav-cta {
+      background: var(--gold);
+      color: white;
+      border: none;
+      padding: 9px 22px;
+      border-radius: 4px;
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+      font-family: 'DM Sans', sans-serif;
+      text-decoration: none;
+      display: inline-block;
+      transition: background 0.15s;
+    }
+    .nav-cta:hover { background: var(--gold-light); }
+
+    /* ── HERO ── */
+    .hero {
+      background: var(--navy);
+      padding: 80px 40px 72px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse 80% 60% at 50% 110%, rgba(58,125,58,0.18) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .hero-eyebrow {
+      display: inline-block;
+      color: var(--gold);
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      margin-bottom: 20px;
+      border: 1px solid rgba(232,160,32,0.35);
+      padding: 5px 16px;
+      border-radius: 20px;
+    }
+    .hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(36px, 5vw, 58px);
+      font-weight: 400;
+      color: white;
+      line-height: 1.12;
+      margin-bottom: 22px;
+      max-width: 680px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    .hero h1 em {
+      font-style: normal;
+      color: var(--gold);
+    }
+    .hero-sub {
+      color: rgba(255,255,255,0.78);
+      font-size: 17px;
+      font-weight: 300;
+      line-height: 1.65;
+      max-width: 520px;
+      margin: 0 auto 36px;
+    }
+    .hero-price-pill {
+      display: inline-flex;
+      align-items: baseline;
+      gap: 8px;
+      background: rgba(255,255,255,0.1);
+      border: 1px solid rgba(255,255,255,0.22);
+      border-radius: 6px;
+      padding: 12px 28px;
+      margin-bottom: 28px;
+    }
+    .hero-price-pill .from { color: rgba(255,255,255,0.6); font-size: 14px; font-weight: 300; }
+    .hero-price-pill .amount { color: white; font-size: 36px; font-family: 'Playfair Display', serif; }
+    .hero-price-pill .period { color: rgba(255,255,255,0.6); font-size: 14px; font-weight: 300; }
+    .hero-cta {
+      display: block;
+      width: fit-content;
+      margin: 0 auto 14px;
+      background: var(--gold);
+      color: white;
+      border: none;
+      padding: 16px 40px;
+      border-radius: 5px;
+      font-size: 16px;
+      font-weight: 500;
+      cursor: pointer;
+      font-family: 'DM Sans', sans-serif;
+      text-decoration: none;
+      transition: background 0.15s, transform 0.12s;
+    }
+    .hero-cta:hover { background: var(--gold-light); transform: translateY(-1px); }
+    .hero-hint {
+      color: rgba(255,255,255,0.48);
+      font-size: 13px;
+      font-weight: 300;
+    }
+
+    /* ── SECTIONS SHARED ── */
+    section { padding: 72px 40px; }
+    .section-label {
+      color: var(--green);
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+    .section-heading {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(26px, 3vw, 36px);
+      font-weight: 400;
+      color: var(--navy);
+      margin-bottom: 12px;
+      line-height: 1.2;
+    }
+    .section-sub {
+      color: var(--text-secondary);
+      font-size: 16px;
+      font-weight: 300;
+      line-height: 1.65;
+      max-width: 560px;
+      margin-bottom: 40px;
+    }
+
+    /* ── WHAT'S INCLUDED ── */
+    .includes { background: var(--white); }
+    .includes-inner { max-width: 1100px; margin: 0 auto; }
+    .value-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+    .value-card {
+      background: var(--gray-bg);
+      border-radius: 10px;
+      padding: 28px 24px;
+      border: 1px solid transparent;
+      transition: border-color 0.18s, transform 0.18s;
+    }
+    .value-card:hover { border-color: var(--gray-border); transform: translateY(-2px); }
+    .value-card .count {
+      font-family: 'Playfair Display', serif;
+      font-size: 40px;
+      color: var(--green);
+      margin-bottom: 6px;
+      line-height: 1;
+    }
+    .value-card .icon-wrap {
+      width: 42px;
+      height: 42px;
+      background: rgba(58,125,58,0.12);
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 12px;
+    }
+    .value-card .icon-wrap svg { width: 20px; height: 20px; stroke: var(--green); fill: none; stroke-width: 1.8; }
+    .value-card h3 {
+      color: var(--navy);
+      font-size: 15px;
+      font-weight: 500;
+      margin-bottom: 8px;
+    }
+    .value-card p {
+      color: var(--text-secondary);
+      font-size: 13.5px;
+      font-weight: 300;
+      line-height: 1.6;
+    }
+
+    /* ── ADDRESS GATE ── */
+    .address-section {
+      background: var(--navy);
+      padding: 72px 40px;
+      text-align: center;
+    }
+    .address-section .section-heading { color: white; }
+    .address-section .section-sub { color: rgba(255,255,255,0.7); margin-left: auto; margin-right: auto; }
+    .address-box {
+      background: white;
+      border-radius: 12px;
+      padding: 40px 44px;
+      max-width: 560px;
+      margin: 0 auto;
+      box-shadow: 0 12px 48px rgba(0,0,0,0.22);
+    }
+    .address-box h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 22px;
+      color: var(--navy);
+      margin-bottom: 8px;
+      font-weight: 400;
+    }
+    .address-box .address-desc {
+      color: var(--text-secondary);
+      font-size: 14px;
+      font-weight: 300;
+      line-height: 1.6;
+      margin-bottom: 22px;
+    }
+    .address-input-row {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .address-input {
+      flex: 1;
+      border: 1.5px solid var(--gray-border);
+      border-radius: 5px;
+      padding: 12px 16px;
+      font-size: 15px;
+      font-family: 'DM Sans', sans-serif;
+      color: var(--text-primary);
+      outline: none;
+      transition: border-color 0.15s;
+    }
+    .address-input:focus { border-color: var(--navy); }
+    .address-input::placeholder { color: var(--text-muted); font-weight: 300; }
+    .address-btn {
+      background: var(--navy);
+      color: white;
+      border: none;
+      border-radius: 5px;
+      padding: 12px 22px;
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+      font-family: 'DM Sans', sans-serif;
+      white-space: nowrap;
+      transition: background 0.15s;
+    }
+    .address-btn:hover { background: var(--navy-light); }
+    .address-note {
+      color: var(--text-muted);
+      font-size: 12px;
+      font-weight: 300;
+      line-height: 1.55;
+    }
+    .address-result {
+      display: none;
+      margin-top: 16px;
+      padding: 12px 16px;
+      border-radius: 6px;
+      font-size: 14px;
+      font-weight: 400;
+      text-align: left;
+    }
+    .address-result.resident {
+      background: rgba(58,125,58,0.1);
+      border: 1px solid rgba(58,125,58,0.25);
+      color: var(--green);
+    }
+    .address-result.nonresident {
+      background: rgba(232,160,32,0.1);
+      border: 1px solid rgba(232,160,32,0.3);
+      color: #7a5500;
+    }
+    .address-result.show { display: block; }
+    .address-result-cta {
+      display: inline-block;
+      margin-top: 10px;
+      background: var(--gold);
+      color: white;
+      padding: 9px 22px;
+      border-radius: 4px;
+      font-size: 14px;
+      font-weight: 500;
+      text-decoration: none;
+      cursor: pointer;
+      border: none;
+      font-family: 'DM Sans', sans-serif;
+      transition: background 0.15s;
+    }
+    .address-result-cta:hover { background: var(--gold-light); }
+
+    /* ── TIERS ── */
+    .tiers { background: var(--gray-bg); }
+    .tiers-inner { max-width: 1100px; margin: 0 auto; }
+    .tier-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+      align-items: start;
+    }
+    .tier-card {
+      background: white;
+      border-radius: 12px;
+      border: 1.5px solid var(--gray-border);
+      padding: 30px 26px;
+      position: relative;
+      transition: box-shadow 0.18s;
+    }
+    .tier-card:hover { box-shadow: 0 8px 32px rgba(28,58,110,0.1); }
+    .tier-card.featured {
+      border-color: var(--green);
+      border-width: 2px;
+    }
+    .tier-badge {
+      position: absolute;
+      top: -13px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--green);
+      color: white;
+      font-size: 11px;
+      font-weight: 500;
+      padding: 4px 16px;
+      border-radius: 20px;
+      white-space: nowrap;
+      letter-spacing: 0.3px;
+    }
+    .tier-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 20px;
+      color: var(--navy);
+      margin-bottom: 4px;
+      font-weight: 400;
+    }
+    .tier-tagline {
+      color: var(--text-muted);
+      font-size: 13px;
+      font-weight: 300;
+      margin-bottom: 20px;
+    }
+    .tier-price {
+      margin-bottom: 22px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--gray-border);
+    }
+    .tier-price .res-price {
+      font-family: 'Playfair Display', serif;
+      font-size: 32px;
+      color: var(--navy);
+    }
+    .tier-price .per { font-size: 14px; color: var(--text-muted); font-weight: 300; }
+    .tier-price .nr-price {
+      display: block;
+      margin-top: 4px;
+      font-size: 13px;
+      color: var(--text-muted);
+      font-weight: 300;
+    }
+    .tier-includes {
+      list-style: none;
+      margin-bottom: 24px;
+    }
+    .tier-includes li {
+      font-size: 13.5px;
+      color: var(--text-secondary);
+      padding: 5px 0;
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-weight: 300;
+      line-height: 1.45;
+    }
+    .tier-includes li::before {
+      content: '';
+      display: inline-block;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--green);
+      margin-top: 5px;
+      flex-shrink: 0;
+    }
+    .tier-btn {
+      width: 100%;
+      padding: 12px;
+      border: none;
+      border-radius: 6px;
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+      font-family: 'DM Sans', sans-serif;
+      background: var(--navy);
+      color: white;
+      transition: background 0.15s, transform 0.12s;
+    }
+    .tier-btn:hover { background: var(--navy-light); transform: translateY(-1px); }
+    .tier-card.featured .tier-btn { background: var(--green); }
+    .tier-card.featured .tier-btn:hover { background: var(--green-light); }
+    .tier-note {
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 12px;
+      font-weight: 300;
+      margin-top: 20px;
+    }
+
+    /* ── STATS ── */
+    .stats-section {
+      background: var(--navy-deep);
+      padding: 72px 40px;
+      text-align: center;
+    }
+    .stats-section .section-heading { color: white; }
+    .stats-section .section-sub { color: rgba(255,255,255,0.65); margin-left: auto; margin-right: auto; }
+    .stat-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 24px;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+    .stat-item { text-align: center; }
+    .stat-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 48px;
+      color: var(--gold);
+      font-weight: 400;
+      line-height: 1;
+      margin-bottom: 8px;
+    }
+    .stat-label {
+      color: rgba(255,255,255,0.6);
+      font-size: 13px;
+      font-weight: 300;
+      line-height: 1.4;
+    }
+
+    /* ── FAQ ── */
+    .faq-section { background: white; }
+    .faq-inner { max-width: 700px; margin: 0 auto; }
+    .faq-item {
+      border-bottom: 1px solid var(--gray-border);
+      padding: 22px 0;
+      cursor: pointer;
+    }
+    .faq-item:last-child { border-bottom: none; }
+    .faq-q {
+      font-size: 15px;
+      font-weight: 500;
+      color: var(--navy);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+    }
+    .faq-q .chevron {
+      flex-shrink: 0;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: var(--gray-bg);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.2s, background 0.15s;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+    .faq-item.open .faq-q .chevron { transform: rotate(180deg); background: var(--navy); color: white; }
+    .faq-a {
+      color: var(--text-secondary);
+      font-size: 14.5px;
+      font-weight: 300;
+      line-height: 1.7;
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.3s ease, margin-top 0.2s;
+    }
+    .faq-item.open .faq-a { max-height: 300px; margin-top: 12px; }
+
+    /* ── BOTTOM CTA ── */
+    .bottom-cta {
+      background: var(--green);
+      padding: 80px 40px;
+      text-align: center;
+    }
+    .bottom-cta h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(28px, 3vw, 42px);
+      font-weight: 400;
+      color: white;
+      margin-bottom: 14px;
+      line-height: 1.15;
+    }
+    .bottom-cta p {
+      color: rgba(255,255,255,0.8);
+      font-size: 16px;
+      font-weight: 300;
+      max-width: 480px;
+      margin: 0 auto 32px;
+      line-height: 1.6;
+    }
+    .bottom-cta-btn {
+      background: white;
+      color: var(--green);
+      border: none;
+      padding: 16px 44px;
+      border-radius: 5px;
+      font-size: 16px;
+      font-weight: 500;
+      cursor: pointer;
+      font-family: 'DM Sans', sans-serif;
+      text-decoration: none;
+      display: inline-block;
+      transition: transform 0.12s, box-shadow 0.15s;
+    }
+    .bottom-cta-btn:hover { transform: translateY(-2px); box-shadow: 0 6px 24px rgba(0,0,0,0.18); }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--navy-deep);
+      padding: 32px 40px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+    footer p { color: rgba(255,255,255,0.45); font-size: 12px; font-weight: 300; }
+    footer a { color: rgba(255,255,255,0.55); text-decoration: none; font-size: 13px; transition: color 0.15s; }
+    footer a:hover { color: white; }
+    .footer-links { display: flex; gap: 24px; }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 768px) {
+      nav { padding: 0 20px; }
+      .hero { padding: 56px 20px 52px; }
+      section { padding: 52px 20px; }
+      .address-section { padding: 52px 20px; }
+      .address-box { padding: 28px 20px; }
+      .value-grid { grid-template-columns: 1fr; gap: 12px; }
+      .tier-grid { grid-template-columns: 1fr; }
+      .stat-grid { grid-template-columns: repeat(2, 1fr); }
+      footer { flex-direction: column; text-align: center; }
+      .footer-links { justify-content: center; }
+      .address-input-row { flex-direction: column; }
+      .address-btn { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Announcement banner -->
+  <div class="banner">
+    Join before Memorial Day - your first month is on us. Summer starts May 24.
+  </div>
+
+  <!-- Nav -->
+  <nav>
+    <a href="https://columbiaassociation.org" class="nav-logo" target="_blank" rel="noopener">
+      <div class="nav-logo-mark">CA</div>
+      <div class="nav-logo-text">
+        Columbia Association
+        <span>Columbia, Maryland</span>
+      </div>
+    </a>
+    <a href="#find-rate" class="nav-cta">Find My Rate</a>
+  </nav>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="hero-eyebrow">Play Membership</div>
+    <h1>Columbia's summer<br>starts <em>at the pool.</em></h1>
+    <p class="hero-sub">23 outdoor pools. A three-story waterslide. Ice skating year-round. Tennis, pickleball, mini golf, and more - all for one monthly rate.</p>
+    <div class="hero-price-pill">
+      <span class="from">Columbia residents from</span>
+      <span class="amount">$47</span>
+      <span class="period">/ month per family</span>
+    </div>
+    <a href="#find-rate" class="hero-cta">Find My Rate - Enter My Address</a>
+    <p class="hero-hint">Enter your address to unlock your resident rate in seconds</p>
+  </section>
+
+  <!-- What's included -->
+  <section class="includes">
+    <div class="includes-inner">
+      <p class="section-label">What's included</p>
+      <h2 class="section-heading">One membership. The whole summer.</h2>
+      <p class="section-sub">A CA Play membership gives your family access to more of Columbia than any other single membership - year-round, not just summer.</p>
+      <div class="value-grid">
+
+        <div class="value-card">
+          <div class="count">23</div>
+          <h3>Outdoor pools</h3>
+          <p>Neighborhood pools across Columbia, plus the Columbia Swim Center with SplashDown's two waterslides</p>
+        </div>
+
+        <div class="value-card">
+          <div class="count">5</div>
+          <h3>Tennis &amp; pickleball clubs</h3>
+          <p>Outdoor courts across Columbia, lit for evening play - tennis and pickleball both included at all clubs</p>
+        </div>
+
+        <div class="value-card">
+          <div class="count">3</div>
+          <h3>Ice &amp; skate venues</h3>
+          <p>Columbia Ice Rink, Columbia Skate Arena (12,658 sq ft maple floor), and Columbia SkatePark</p>
+        </div>
+
+        <div class="value-card">
+          <div class="icon-wrap">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8v4l3 3"/></svg>
+          </div>
+          <h3>SportsPark access</h3>
+          <p>18-hole mini golf, batting cages, and a 15,000 sq ft skate park - included with Play membership</p>
+        </div>
+
+        <div class="value-card">
+          <div class="icon-wrap">
+            <svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          </div>
+          <h3>Monthly guest passes</h3>
+          <p>Complimentary guest passes every month so you can bring friends and family to any Play activity</p>
+        </div>
+
+        <div class="value-card">
+          <div class="icon-wrap">
+            <svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+          </div>
+          <h3>Member discounts</h3>
+          <p>Reduced rates on golf, party rentals, and summer camps throughout the year</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Address gate -->
+  <section class="address-section" id="find-rate">
+    <p class="section-label" style="color: rgba(255,255,255,0.5);">Your rate</p>
+    <h2 class="section-heading">Find out what you'll pay.</h2>
+    <p class="section-sub">Columbia residents pay a lower rate, funded through CA property assessments. Enter your address to see your exact pricing - it takes about 10 seconds.</p>
+    <div class="address-box">
+      <h3>Find my rate</h3>
+      <p class="address-desc">Start typing your address below. We'll auto-complete it and confirm your resident status - no forms, no waiting.</p>
+      <div class="address-input-row">
+        <input
+          type="text"
+          class="address-input"
+          id="addressInput"
+          placeholder="Start typing your address..."
+          autocomplete="off"
+        />
+        <button class="address-btn" onclick="checkAddress()">Check Rate</button>
+      </div>
+      <div class="address-result resident" id="residentResult">
+        <strong style="display:block; margin-bottom:4px;">Your resident rate is confirmed.</strong>
+        Columbia assessed properties qualify for lower membership rates. Family Play starts at $47/month.
+        <br>
+        <a href="https://columbiaassociation.org/sports-recreation/membership/play-membership/" class="address-result-cta" target="_blank">Select My Plan - Join Online</a>
+      </div>
+      <div class="address-result nonresident" id="nonresidentResult">
+        <strong style="display:block; margin-bottom:4px;">Your address isn't on CA-assessed property - but you can still join.</strong>
+        Non-resident memberships are available. Family Play starts at $89/month - still exceptional value.
+        <br>
+        <a href="https://columbiaassociation.org/sports-recreation/membership/play-membership/" class="address-result-cta" target="_blank">Select My Plan - Join Online</a>
+      </div>
+      <p class="address-note">Not in Columbia? Non-resident memberships are available at all tiers. Just check your rate above to continue.</p>
+    </div>
+  </section>
+
+  <!-- Membership tiers -->
+  <section class="tiers">
+    <div class="tiers-inner">
+      <p class="section-label">Membership options</p>
+      <h2 class="section-heading">Which Play membership fits your summer?</h2>
+      <p class="section-sub">All three tiers include pool access. Choose how much more of Columbia you want.</p>
+      <div class="tier-grid">
+
+        <div class="tier-card">
+          <div class="tier-name">Play</div>
+          <div class="tier-tagline">Pools, ice, tennis &amp; SportsPark</div>
+          <div class="tier-price">
+            <span class="res-price">$47</span><span class="per">/mo</span>
+            <span class="nr-price">Non-resident rate: $89/mo &nbsp;&middot;&nbsp; Prices shown for family</span>
+          </div>
+          <ul class="tier-includes">
+            <li>23 outdoor pools + Columbia Swim Center with SplashDown</li>
+            <li>Columbia Ice Rink &amp; Skate Arena</li>
+            <li>Five tennis &amp; pickleball clubs</li>
+            <li>SportsPark - mini golf, batting cages, skate park</li>
+            <li>Complimentary monthly guest passes</li>
+            <li>Discounts on golf, party rentals &amp; camps</li>
+          </ul>
+          <button class="tier-btn" onclick="document.getElementById('find-rate').scrollIntoView({behavior:'smooth'})">Find my rate - get started</button>
+        </div>
+
+        <div class="tier-card featured">
+          <div class="tier-badge">Most popular</div>
+          <div class="tier-name">Fit &amp; Play</div>
+          <div class="tier-tagline">Everything in Play, plus full fitness access</div>
+          <div class="tier-price">
+            <span class="res-price">$89</span><span class="per">/mo</span>
+            <span class="nr-price">Non-resident rate: $121/mo &nbsp;&middot;&nbsp; Prices shown for family</span>
+          </div>
+          <ul class="tier-includes">
+            <li>Everything included in Play</li>
+            <li>Access to CA fitness centers</li>
+            <li>Group fitness classes included</li>
+            <li>Racquetball courts</li>
+            <li>Member discount on personal training</li>
+          </ul>
+          <button class="tier-btn" onclick="document.getElementById('find-rate').scrollIntoView({behavior:'smooth'})">Find my rate - get started</button>
+        </div>
+
+        <div class="tier-card">
+          <div class="tier-name">5 Day Golf &amp; Play</div>
+          <div class="tier-tagline">Play plus weekday golf at Fairway Hills</div>
+          <div class="tier-price">
+            <span class="res-price">$121</span><span class="per">/mo</span>
+            <span class="nr-price">Non-resident rate: $155/mo &nbsp;&middot;&nbsp; Prices shown for family</span>
+          </div>
+          <ul class="tier-includes">
+            <li>Everything included in Play</li>
+            <li>Weekday golf at Fairway Hills Golf Course</li>
+            <li>Reduced cart &amp; green fees</li>
+            <li>Complimentary monthly guest passes</li>
+          </ul>
+          <button class="tier-btn" onclick="document.getElementById('find-rate').scrollIntoView({behavior:'smooth'})">Find my rate - get started</button>
+        </div>
+
+      </div>
+      <p class="tier-note">Family pricing shown for Columbia residents. Individual and two-member rates available. Enter your address above to confirm your exact rate.</p>
+    </div>
+  </section>
+
+  <!-- Stats -->
+  <section class="stats-section">
+    <p class="section-label" style="color: rgba(255,255,255,0.45);">The numbers</p>
+    <h2 class="section-heading">The value, by the numbers.</h2>
+    <p class="section-sub">CA exists for Columbia. Not a chain, not a franchise - a community organization that's been here for over 55 years.</p>
+    <div class="stat-grid">
+      <div class="stat-item">
+        <div class="stat-num">23</div>
+        <div class="stat-label">Outdoor pools across Columbia</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">$1.57</div>
+        <div class="stat-label">Per day for a family Play membership</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">43+</div>
+        <div class="stat-label">CA facilities total across Columbia</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">55+</div>
+        <div class="stat-label">Years serving the Columbia community</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="faq-section">
+    <div class="faq-inner">
+      <p class="section-label">Common questions</p>
+      <h2 class="section-heading">Good questions. Honest answers.</h2>
+
+      <div class="faq-item" onclick="toggleFaq(this)">
+        <div class="faq-q">
+          What's the difference between the resident and non-resident rate?
+          <div class="chevron">&#8964;</div>
+        </div>
+        <div class="faq-a">Columbia residents pay a lower rate because CA is partially funded through annual assessments on Columbia properties. When you enter your address above, we verify your eligibility automatically - no paperwork, no phone call. If your address isn't on an assessed property, you can still join at the non-resident rate, which is available at all tiers.</div>
+      </div>
+
+      <div class="faq-item" onclick="toggleFaq(this)">
+        <div class="faq-q">
+          Can I join completely online right now?
+          <div class="chevron">&#8964;</div>
+        </div>
+        <div class="faq-a">Yes. Enter your address, confirm your rate, select your plan, and complete your purchase - all online. Your membership starts the same day. No appointment, no welcome desk visit required.</div>
+      </div>
+
+      <div class="faq-item" onclick="toggleFaq(this)">
+        <div class="faq-q">
+          Is Play a year-round membership or just summer?
+          <div class="chevron">&#8964;</div>
+        </div>
+        <div class="faq-a">Play is a year-round membership. The 23 outdoor pools operate seasonally (summer only), but the Columbia Swim Center with SplashDown, the ice rink, the Skate Arena, tennis courts, and SportsPark access are available throughout the year.</div>
+      </div>
+
+      <div class="faq-item" onclick="toggleFaq(this)">
+        <div class="faq-q">
+          What counts as "family" for the family rate?
+          <div class="chevron">&#8964;</div>
+        </div>
+        <div class="faq-a">Family pricing covers two adults at the same address plus any dependents under 18. When you build your membership online, you'll enter the number of dependents and the price adjusts accordingly. Individual and two-member rates are also available if family doesn't fit your situation.</div>
+      </div>
+
+      <div class="faq-item" onclick="toggleFaq(this)">
+        <div class="faq-q">
+          What's the first month free offer about?
+          <div class="chevron">&#8964;</div>
+        </div>
+        <div class="faq-a">New members who join before Memorial Day 2026 receive their first month free. Your membership starts immediately and your first billing date is one month out. The offer applies to all Play tier memberships at both resident and non-resident rates.</div>
+      </div>
+
+      <div class="faq-item" onclick="toggleFaq(this)">
+        <div class="faq-q">
+          Can I upgrade from Play to Fit &amp; Play later?
+          <div class="chevron">&#8964;</div>
+        </div>
+        <div class="faq-a">Yes. You can upgrade your membership at any CA welcome desk or by contacting our membership team. The price difference is prorated. If you're not sure which tier is right for you, starting with Play and upgrading later is a perfectly reasonable approach.</div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Bottom CTA -->
+  <section class="bottom-cta">
+    <h2>Your Columbia summer starts here.</h2>
+    <p>Enter your address and find your rate in under a minute. No phone call, no waiting - just join and go.</p>
+    <a href="#find-rate" class="bottom-cta-btn">Find My Rate - Join Today</a>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <p>&copy; 2026 Columbia Association &nbsp;&middot;&nbsp; 6310 Hillside Court, Columbia, MD 21046 &nbsp;&middot;&nbsp; 410-715-3000</p>
+    <div class="footer-links">
+      <a href="https://columbiaassociation.org/sports-recreation/membership/play-membership/" target="_blank" rel="noopener">Membership details</a>
+      <a href="https://columbiaassociation.org" target="_blank" rel="noopener">columbiaassociation.org</a>
+    </div>
+  </footer>
+
+  <script>
+    // FAQ accordion
+    function toggleFaq(el) {
+      const isOpen = el.classList.contains('open');
+      document.querySelectorAll('.faq-item.open').forEach(i => i.classList.remove('open'));
+      if (!isOpen) el.classList.add('open');
+    }
+
+    // Address check simulation
+    // In production this would call the real CA address verification API
+    function checkAddress() {
+      const val = document.getElementById('addressInput').value.trim();
+      if (!val) {
+        document.getElementById('addressInput').focus();
+        return;
+      }
+      const resEl = document.getElementById('residentResult');
+      const nrEl = document.getElementById('nonresidentResult');
+      resEl.classList.remove('show');
+      nrEl.classList.remove('show');
+
+      // Simulate: addresses containing "Columbia" or a 21044/21045/21046 zip are resident
+      const isResident = /21044|21045|21046|columbia/i.test(val);
+      setTimeout(() => {
+        if (isResident) {
+          resEl.classList.add('show');
+        } else {
+          nrEl.classList.add('show');
+        }
+      }, 400);
+    }
+
+    // Allow Enter key in address field
+    document.getElementById('addressInput').addEventListener('keydown', function(e) {
+      if (e.key === 'Enter') checkAddress();
+    });
+
+    // Smooth scroll for anchor links
+    document.querySelectorAll('a[href^="#"]').forEach(a => {
+      a.addEventListener('click', function(e) {
+        const target = document.querySelector(this.getAttribute('href'));
+        if (target) {
+          e.preventDefault();
+          target.scrollIntoView({ behavior: 'smooth' });
+        }
+      });
+    });
+  </script>
+
+</body>
+</html>
